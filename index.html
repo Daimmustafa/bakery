@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>WanderBake | Artisan Travel Bakery</title>
+
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #FFFBF5;
+      color: #2E241F;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-logo, .carousel-caption h5 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+    }
+
+    /* navbar */
+    .navbar {
+      background: rgba(255, 251, 245, 0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+      padding: 0.7rem 0;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: #D96C2B !important;
+    }
+    .navbar-brand i {
+      color: #B94E1A;
+    }
+    .nav-link {
+      font-weight: 500;
+      color: #2E241F !important;
+      margin: 0 0.7rem;
+      transition: 0.3s;
+    }
+    .nav-link:hover {
+      color: #D96C2B !important;
+    }
+    .cart-badge {
+      background: #D96C2B;
+      color: white;
+      border-radius: 40px;
+      padding: 2px 10px;
+      font-size: 0.75rem;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Hero Carousel */
+    .hero-carousel {
+      margin-top: 72px;
+    }
+    .carousel-item {
+      height: 92vh;
+      min-height: 550px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .carousel-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.2) 100%);
+    }
+    .carousel-caption {
+      bottom: 25%;
+      z-index: 2;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .carousel-caption h5 {
+      font-size: 3rem;
+      font-weight: 800;
+      animation: fadeSlideUp 0.8s ease;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* product cards */
+    .bakery-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+      height: 100%;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+    .bakery-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 30px 40px rgba(217,108,43,0.15);
+    }
+    .card-img-top {
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .bakery-card:hover .card-img-top {
+      transform: scale(1.05);
+    }
+    .location-tag {
+      background: #FFF0E6;
+      color: #D96C2B;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 40px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .price {
+      font-weight: 700;
+      color: #D96C2B;
+      font-size: 1.2rem;
+    }
+    .btn-add-cart {
+      background: #2E241F;
+      border: none;
+      color: white;
+      border-radius: 40px;
+      padding: 8px 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .btn-add-cart:hover {
+      background: #D96C2B;
+      transform: translateY(-3px);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #D96C2B, #B94E1A);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+    .glass-about {
+      background: rgba(255, 248, 235, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 48px;
+      padding: 2rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    }
+    footer {
+      background: #1F1A16;
+      color: #E7D9CF;
+    }
+    .social-icons a {
+      color: #E7D9CF;
+      margin: 0 12px;
+      font-size: 1.3rem;
+      transition: 0.3s;
+    }
+    .social-icons a:hover {
+      color: #D96C2B;
+      transform: translateY(-4px);
+    }
+    /* cart offcanvas */
+    .offcanvas {
+      background: #FFFCF8;
+    }
+    .cart-item {
+      border-bottom: 1px solid #ffe0cc;
+      padding: 12px 0;
+    }
+    #cartTotal {
+      font-weight: 800;
+      color: #D96C2B;
+    }
+    /* custom alert toast */
+    .custom-alert {
+      position: fixed;
+      bottom: 30px;
+      right: 20px;
+      z-index: 1100;
+      min-width: 280px;
+      background: #2E241F;
+      color: #FFE6D5;
+      border-left: 6px solid #D96C2B;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+    }
+    .custom-alert.show {
+      transform: translateX(0);
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.7s, transform 0.7s;
+    }
+    .fade-up.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #backToTop {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      background: #D96C2B;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+      z-index: 99;
+    }
+    #backToTop.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    @media (max-width: 768px) {
+      .carousel-caption h5 { font-size: 1.8rem; }
+      .section-title { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="fas fa-globe-americas"></i> WanderBake</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#global-treats">Treats</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">Story</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" id="cartIconBtn">
+            <i class="fas fa-shopping-bag"></i> Cart 
+            <span id="cartCount" class="cart-badge">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Carousel - 3 rotating delicious bakery images (auto-slide active) -->
+<div id="bakeryCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="4000">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#bakeryCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#bakeryCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#bakeryCarousel" data-bs-slide-to="2"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=80');">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Decadent Cannoli</h5>
+        <p>Crispy shells filled with sweet ricotta & pistachio</p>
+      </div>
+    </div>
+    <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1600&q=80');">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Parisian Croissant</h5>
+        <p>Buttery, flaky perfection – taste of France</p>
+      </div>
+    </div>
+    <div class="carousel-item" style="background-image: url('https://www.visitingvienna.com/wp-content/uploads/2022/01/sachertorte.jpg');">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Viennese Sachertorte</h5>
+        <p>Chocolate apricot dream from Austria</p>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#bakeryCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#bakeryCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- Products Section -->
+<section id="global-treats" class="py-5">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-title">✧ Traveler's Bakery Menu ✧</h2>
+      <p class="mb-5">Authentic global recipes — add to cart, then provide delivery at checkout</p>
+    </div>
+    <div class="row g-4">
+      <!-- Product 1 -->
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="bakery-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZpEnzcxvOxkyt6VydSjpfwXMw9pPfYzEQyw&s" class="card-img-top" alt="Midnight Fudge Cake">
+          <div class="card-body">
+            <span class="location-tag"><i class="fas fa-city"></i> New York, USA</span>
+            <h5 class="card-title">Midnight Fudge Cake</h5>
+            <p class="card-text">Rich chocolate layers, ganache drip, velvet texture.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">$28.90</span>
+              <button class="btn-add-cart" data-product="Midnight Fudge Cake" data-price="28.90"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Product 2 -->
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="bakery-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu7v3tyuqJT_iRoUYQBUPuqS4uhOvkMD4vyA&s" class="card-img-top" alt="Red Velvet Cupcakes">
+          <div class="card-body">
+            <span class="location-tag"><i class="fas fa-umbrella-beach"></i> London, UK</span>
+            <h5 class="card-title">Red Velvet Cupcakes</h5>
+            <p class="card-text">Velvety crumb, cream cheese frosting & edible glitter.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">$18.50</span>
+              <button class="btn-add-cart" data-product="Red Velvet Cupcakes" data-price="18.50"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Product 3 -->
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="bakery-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT12RlxZkrR8sAQQ_EfSVIXVnxLOCerxfCwcA&s" class="card-img-top" alt="Matcha Mochi Donuts">
+          <div class="card-body">
+            <span class="location-tag"><i class="fas fa-mountain"></i> Tokyo, Japan</span>
+            <h5 class="card-title">Matcha Mochi Donuts</h5>
+            <p class="card-text">Chewy, earthy matcha glaze & crispy exterior.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">$22.00</span>
+              <button class="btn-add-cart" data-product="Matcha Mochi Donuts" data-price="22.00"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Product 4 -->
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="bakery-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtVVk4Y3ESqRtP4GPS3y0mJx9wOA6nlRiMTQ&s" class="card-img-top" alt="Honey Baklava">
+          <div class="card-body">
+            <span class="location-tag"><i class="fas fa-moon"></i> Istanbul, Turkey</span>
+            <h5 class="card-title">Honey Baklava</h5>
+            <p class="card-text">Layers of filo, walnuts & sweet syrup, crispy.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">$24.90</span>
+              <button class="btn-add-cart" data-product="Honey Baklava" data-price="24.90"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Product 5 -->
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="bakery-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4vyt9xB6aiMTLwPjhb9e0GW_vdxNH_rk2gA&s" class="card-img-top" alt="Concha Pan Dulce">
+          <div class="card-body">
+            <span class="location-tag"><i class="fas fa-sun"></i> Mexico City</span>
+            <h5 class="card-title">Concha (Pan Dulce)</h5>
+            <p class="card-text">Sweet shell bread, vanilla & chocolate topping.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">$12.75</span>
+              <button class="btn-add-cart" data-product="Concha Pan Dulce" data-price="12.75"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Product 6 -->
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="bakery-card">
+          <img src="https://i.ytimg.com/vi/lTrzbeRaLrw/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAs7-IirASrW3c1asM6do_v4uNf1Q" class="card-img-top" alt="Classic Cannoli">
+          <div class="card-body">
+            <span class="location-tag"><i class="fas fa-flag-checkered"></i> Sicily, Italy</span>
+            <h5 class="card-title">Classic Cannoli</h5>
+            <p class="card-text">Ricotta cream, chocolate chips, pistachio dust.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">$19.90</span>
+              <button class="btn-add-cart" data-product="Classic Cannoli" data-price="19.90"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Product 7 (Extra from your list) -->
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="bakery-card">
+          <img src="https://insanelygoodrecipes.com/wp-content/uploads/2024/10/Cannoli-Bites-Recipe.jpg" class="card-img-top" alt="Mini Phyllo Cannoli Bites">
+          <div class="card-body">
+            <span class="location-tag"><i class="fas fa-sun"></i> Mexico City</span>
+            <h5 class="card-title">Mini Phyllo Cannoli Bites</h5>
+            <p class="card-text">Sweet shell bread, vanilla & chocolate topping.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">$12.75</span>
+              <button class="btn-add-cart" data-product="Mini Phyllo Cannoli Bites" data-price="12.75"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Product 8 (Extra) -->
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="bakery-card">
+          <img src="https://sallysbakingaddiction.com/wp-content/uploads/2013/09/homemade-apple-turnovers-2-600x600.jpg" class="card-img-top" alt="Puff-Pastry Apple Turnovers">
+          <div class="card-body">
+            <span class="location-tag"><i class="fas fa-sun"></i> Mexico City</span>
+            <h5 class="card-title">Puff-Pastry Apple Turnovers with Brown Butter</h5>
+            <p class="card-text">Sweet shell bread, vanilla & chocolate topping.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">$12.75</span>
+              <button class="btn-add-cart" data-product="Puff-Pastry Apple Turnovers" data-price="12.75"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Product 9 (Extra) -->
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="bakery-card">
+          <img src="https://i.ytimg.com/vi/nTJ_kQiwJgU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBMAxTdmKQOnT9B_jOCTLAi2P0s0g" class="card-img-top" alt="Bakery Style Mix Biscuits">
+          <div class="card-body">
+            <span class="location-tag"><i class="fas fa-flag-checkered"></i> Sicily, Italy</span>
+            <h5 class="card-title">Bakery Style Mix Biscuits</h5>
+            <p class="card-text">Tasty Bakery styles biscuits.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">$19.90</span>
+              <button class="btn-add-cart" data-product="Bakery Style Mix Biscuits" data-price="19.90"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Story -->
+<section id="about" class="py-5">
+  <div class="container">
+    <div class="glass-about">
+      <div class="row align-items-center">
+        <div class="col-md-7">
+          <h2 class="section-title text-start d-inline-block">Baker's travelogue</h2>
+          <p class="mt-3">WanderBake was born from a love of exploring hidden bakeries across the globe. From a buttery croissant in Paris to baklava in Istanbul, we bring authentic flavors straight to your home. Every order is hand-packed with care and a touch of wanderlust.</p>
+          <i class="fas fa-globe-asia text-warning me-2"></i> 30+ destinations &nbsp;|&nbsp; <i class="fas fa-heart text-danger"></i> 100% natural ingredients
+        </div>
+        <div class="col-md-5 text-center mt-3 mt-md-0">
+          <img src="https://c.files.bbci.co.uk/736a/live/b7aea030-45b4-11f0-a32b-edd3a7eb5f9e.jpg" class="img-fluid rounded-4 shadow-sm" alt="travel bakery">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5">
+  <div class="container text-center">
+    <h2 class="section-title">Share your craving</h2>
+    <p class="mb-4">Want a custom order? Let us know your dream pastry destination.</p>
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <form id="contactFormSimple">
+          <input type="text" class="form-control mb-3 rounded-pill" placeholder="Your name" id="contactName">
+          <input type="email" class="form-control mb-3 rounded-pill" placeholder="Email address" id="contactEmail">
+          <textarea class="form-control mb-3" rows="3" placeholder="Tell us your favorite travel bakery..."></textarea>
+          <button type="submit" class="btn btn-dark rounded-pill px-5 py-2">Send message <i class="fas fa-paper-plane ms-2"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="pt-5 pb-4">
+  <div class="container text-center">
+    <div class="row">
+      <div class="col-md-4 mb-3"><i class="fas fa-map-marked-alt fa-2x mb-2"></i><br>Travel-inspired bakery</div>
+      <div class="col-md-4 mb-3"><i class="fas fa-motorcycle fa-2x mb-2"></i><br>Fresh delivery worldwide</div>
+      <div class="col-md-4 mb-3"><i class="fas fa-cookie-bite fa-2x mb-2"></i><br>Artisan recipes</div>
+    </div>
+    <hr class="bg-secondary">
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <p class="mt-3 small">© 2026 WanderBake — Portfolio project. Every bite takes you somewhere new.</p>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<div id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+<!-- Delivery Modal (for checkout) -->
+<div class="modal fade" id="deliveryModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold"><i class="fas fa-truck-fast text-warning"></i> Delivery Information</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted small">Please provide your details to complete the order</p>
+        <form id="deliveryForm">
+          <input type="text" class="form-control mb-3 rounded-pill" id="deliveryName" placeholder="Full Name *" required>
+          <input type="text" class="form-control mb-3 rounded-pill" id="deliveryAddress" placeholder="Street, City, Zip *" required>
+          <input type="tel" class="form-control mb-3 rounded-pill" id="deliveryPhone" placeholder="Phone Number *" required>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-warning rounded-pill fw-bold">Place Order & Deliver</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="cartOffcanvasLabel"><i class="fas fa-shopping-bag"></i> Your Travel Cart</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div id="cartItemsList"></div>
+    <hr>
+    <div class="d-flex justify-content-between fw-bold">
+      <span>Total:</span>
+      <span id="cartTotal">$0.00</span>
+    </div>
+    <button class="btn btn-dark w-100 mt-4 rounded-pill" id="checkoutBtn">Proceed to Checkout</button>
+    <p class="small text-muted mt-3 text-center">*Add items to cart, then checkout to provide delivery address.</p>
+  </div>
+</div>
+
+<!-- Custom Alert Toast -->
+<div id="customToast" class="custom-alert p-3">
+  <div class="d-flex align-items-center">
+    <i class="fas fa-check-circle fs-4 me-3" style="color:#D96C2B;"></i>
+    <div><strong>Order Confirmed!</strong><br><span id="toastMessage">Your order will be delivered at your address soon.</span></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  $(document).ready(function() {
+    // Cart array: each item { product, price }
+    let cart = [];
+    
+    // Helper: update cart UI, badge, total
+    function updateCartUI() {
+      let total = 0;
+      let html = '';
+      if(cart.length === 0) {
+        html = '<div class="text-center text-muted py-5">Your travel basket is empty. Add delicious treats!</div>';
+      } else {
+        cart.forEach((item, idx) => {
+          total += parseFloat(item.price);
+          html += `<div class="cart-item d-flex justify-content-between align-items-center">
+                      <div><strong>${item.product}</strong><br><small class="text-muted">$${item.price}</small></div>
+                      <button class="btn btn-sm btn-outline-danger remove-item" data-index="${idx}"><i class="fas fa-trash-alt"></i> Remove</button>
+                    </div>`;
+        });
+      }
+      $('#cartItemsList').html(html);
+      $('#cartTotal').text(`$${total.toFixed(2)}`);
+      $('#cartCount').text(cart.length);
+      
+      // attach remove event
+      $('.remove-item').click(function() {
+        const index = $(this).data('index');
+        cart.splice(index, 1);
+        updateCartUI();
+        showToastMessage('Item removed from cart');
+      });
+    }
+    
+    // Show custom toast
+    function showToastMessage(msg) {
+      $('#toastMessage').text(msg);
+      const toastEl = $('#customToast');
+      toastEl.addClass('show');
+      setTimeout(() => {
+        toastEl.removeClass('show');
+      }, 3500);
+    }
+    
+    // Add to cart button: simply push product into cart array
+    $('.btn-add-cart').click(function() {
+      const productName = $(this).data('product');
+      const productPrice = $(this).data('price');
+      cart.push({
+        product: productName,
+        price: parseFloat(productPrice)
+      });
+      updateCartUI();
+      showToastMessage(`${productName} added to cart!`);
+      // optional: open cart drawer
+      const cartOff = new bootstrap.Offcanvas(document.getElementById('cartOffcanvas'));
+      cartOff.show();
+    });
+    
+    // Open cart offcanvas from navbar icon
+    $('#cartIconBtn').click(function(e) {
+      e.preventDefault();
+      const cartOff = new bootstrap.Offcanvas(document.getElementById('cartOffcanvas'));
+      cartOff.show();
+    });
+    
+    // Checkout button: open delivery modal if cart not empty
+    $('#checkoutBtn').click(function() {
+      if(cart.length === 0) {
+        alert('Your cart is empty. Please add some delicious bakery items first.');
+        return;
+      }
+      const deliveryModal = new bootstrap.Modal(document.getElementById('deliveryModal'));
+      deliveryModal.show();
+    });
+    
+    // Delivery form submission: final order placement
+    $('#deliveryForm').submit(function(e) {
+      e.preventDefault();
+      const name = $('#deliveryName').val().trim();
+      const address = $('#deliveryAddress').val().trim();
+      const phone = $('#deliveryPhone').val().trim();
+      if(!name || !address || !phone) {
+        alert('Please fill in all delivery fields (Name, Address, Phone).');
+        return;
+      }
+      // Prepare order summary for alert
+      let itemList = cart.map(i => `${i.product} ($${i.price})`).join('\n');
+      const total = cart.reduce((sum, i) => sum + i.price, 0).toFixed(2);
+      const alertMsg = `✨ ORDER PLACED SUCCESSFULLY ✨\n\nItems:\n${itemList}\n\nTotal: $${total}\n\nDelivery Details:\nName: ${name}\nAddress: ${address}\nPhone: ${phone}\n\n🚚 Your order will be delivered at your address soon. Thank you for baking with WanderBake!`;
+      alert(alertMsg);
+      
+      // Show custom toast as well
+      showToastMessage(`✅ Order confirmed! Your bakery treats will arrive at ${address.substring(0,30)}... soon.`);
+      
+      // Clear cart and close modal & offcanvas
+      cart = [];
+      updateCartUI();
+      bootstrap.Modal.getInstance(document.getElementById('deliveryModal')).hide();
+      const offcanvasEl = document.getElementById('cartOffcanvas');
+      const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl);
+      if(bsOffcanvas) bsOffcanvas.hide();
+      $('#deliveryForm')[0].reset();
+    });
+    
+    // Smooth scroll
+    $('a.nav-link').on('click', function(e) {
+      if(this.hash !== "" && $(this.hash).length) {
+        e.preventDefault();
+        const hash = this.hash;
+        $('html, body').animate({
+          scrollTop: $(hash).offset().top - 80
+        }, 800);
+      }
+    });
+    
+    // fade-up animation on scroll
+    function checkFade() {
+      $('.fade-up').each(function() {
+        const top = $(this).offset().top;
+        const winBottom = $(window).scrollTop() + $(window).height();
+        if(top < winBottom - 80) $(this).addClass('appear');
+      });
+    }
+    checkFade();
+    $(window).on('scroll', checkFade);
+    
+    // back to top button
+    $(window).scroll(function() {
+      if($(this).scrollTop() > 400) $('#backToTop').addClass('show');
+      else $('#backToTop').removeClass('show');
+    });
+    $('#backToTop').click(() => $('html,body').animate({scrollTop:0},600));
+    
+    // contact form simple alert
+    $('#contactFormSimple').submit(function(e) {
+      e.preventDefault();
+      alert('Thanks for reaching out! Our travel bakery team will reply within 24h.');
+      $(this)[0].reset();
+    });
+  });
+</script>
+</body>
+</html>
